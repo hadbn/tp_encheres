@@ -1,14 +1,12 @@
-from utils import Cli
+from auction import Auction
 
 
-class VickreyAuction():
-    def __init__(self, cli=None):
-        self.cli = cli if cli else Cli()
+class VickreyAuction(Auction):
+    auction_type = "Vickrey"
 
-    def play(self):
-        pass
+    def _price(self, highest_bid, second_highest_bid):
+        return second_highest_bid
 
 
 if __name__ == "__main__":
-    auction = VickreyAuction()
-    auction.play()
+    VickreyAuction().play()
