@@ -6,7 +6,7 @@ from itertools import count
 from utils import Cli
 
 
-class BlindAuction():
+"""class BlindAuction():
 
     def __init__(self, cli=None):
         self.cli = cli if cli else Cli()
@@ -48,4 +48,24 @@ class BlindAuction():
 
 if __name__ == "__main__":
     auction = BlindAuction()
+    auction.play()"""
+
+
+from auction import Auction
+
+class BlindAuction(Auction):
+    auction_type = 'Blind'
+#On montre la mise à prix mais pas la meilleure enchère
+    def bid_message(self, bidder, opening_bid, standing_bid):
+        return f"Opening bid is {opening_bid}. {bidder} bids:"
+
+#Un seul tour
+    def is_finished(self, someone_bid):
+        return True
+
+
+if __name__ == "__main__":
+    auction = BlindAuction()
     auction.play()
+
+
