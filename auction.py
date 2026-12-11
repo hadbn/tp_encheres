@@ -29,28 +29,23 @@ class Auction :
         return opening_bid, bidders
 
     def play_tour(self,standing_bid, opening_bid, bidders, winner):
-        if self.name=='English':
-            type_of_bid='Standing'
-        elif self.name=='Blind':
-            type_of_bid='Opening'
         
         nb_pass=0
         for bidder in bidders:
             if self.name=='English':
                 bid = self.cli.prompt(
-                    f"{type_of_bid} bid is {standing_bid}. {bidder} bids:"
+                    f"Standing bid is {standing_bid}. {bidder} bids:"
                 )
 
             elif self.name=='Blind':
                 bid = self.cli.prompt(
-                                    f"{type_of_bid} bid is {opening_bid}. {bidder} bids:"
+                                    f"Opening bid is {opening_bid}. {bidder} bids:"
                                 )
             if bid is not None and bid!="":
                 bid = int(bid)
                 if bid > standing_bid:
                     standing_bid = bid
                     winner = bidder
-
             else :
                 nb_pass+=1
                 
