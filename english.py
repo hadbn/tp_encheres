@@ -21,25 +21,10 @@ class EnglishAuction(Auction):
         winner = None
         
         while not end:
-            nb_pass=0
-            for bidder in bidders:
-                bid = self.cli.prompt(
-                    f"Standing bid is {standing_bid}. {bidder} bids:"
-                )
-
-                if bid is not None and bid!="":
-                    bid = int(bid)
-                    if bid > standing_bid:
-                        standing_bid = bid
-                        winner = bidder
-
-                else:
-                    nb_pass+=1
+            standing_bid, winner, nb_pass = self.play_tour(standing_bid,opening_bid,bidders,winner)
 
             if nb_pass==len(bidders):
                 end=True
-
-
 
         # Display winner
         self.cli.display("\n~~~~~~~~\n")

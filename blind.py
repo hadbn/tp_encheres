@@ -19,15 +19,7 @@ class BlindAuction(Auction):
         # Collect bids
         standing_bid = opening_bid
         winner = None
-        for bidder in bidders:
-            bid = self.cli.prompt(
-                f"Opening bid is {opening_bid}. {bidder} bids:"
-            )
-            if bid != "":
-                bid = int(bid)
-                if bid > standing_bid:
-                    standing_bid = bid
-                    winner = bidder
+        standing_bid, winner, _ = self.play_tour(standing_bid,opening_bid,bidders,winner)
 
         # Display winner
         self.cli.display("\n~~~~~~~~\n")
